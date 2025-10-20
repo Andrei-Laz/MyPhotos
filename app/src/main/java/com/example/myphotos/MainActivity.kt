@@ -17,6 +17,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.myphotos.ui.theme.MyPhotosTheme
@@ -49,7 +50,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun ImageCarouselWithPreview(imageUrls: List<String>) {
-    // This holds the currently selected image URL
+
     var selectedImageUrl by remember { mutableStateOf<String?>(null) }
 
     Column(
@@ -58,7 +59,6 @@ fun ImageCarouselWithPreview(imageUrls: List<String>) {
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // The carousel
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -73,15 +73,14 @@ fun ImageCarouselWithPreview(imageUrls: List<String>) {
                     contentDescription = "Thumbnail",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
-                        .size(140.dp)
-                        .clickable { selectedImageUrl = imageUrl } // <-- click sets selection
+                        .size(150.dp)
+                        .clickable { selectedImageUrl = imageUrl }
                 )
             }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // The selected image (shown below)
         selectedImageUrl?.let { imageUrl ->
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
@@ -94,6 +93,7 @@ fun ImageCarouselWithPreview(imageUrls: List<String>) {
                     .fillMaxWidth()
                     .height(600.dp)
             )
-        } ?: Text("Tap an image above to preview it")
+        } ?: Text("Tap an image above to preview it",
+            fontSize = 20.sp)
     }
 }
